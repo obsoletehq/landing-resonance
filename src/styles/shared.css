@@ -1,0 +1,110 @@
+/* A page of the app: a rounded surface on the black canvas. */
+.page {
+  position: relative;
+  margin-inline: var(--frame);
+  overflow: clip;
+  border-radius: var(--page-radius);
+  background: var(--color-surface);
+}
+
+/* The app's section heading: the first word plain, the rest heavy in the accent. */
+.heading {
+  font-family: var(--font-heading);
+  font-weight: 400;
+  line-height: 1.06;
+  text-wrap: balance;
+  color: #fff;
+}
+
+.heading b {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 48px;
+  padding-inline: 22px;
+  border-radius: 13px;
+  background: rgb(255 255 255 / 0.1);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: #fff;
+  transition:
+    background-color 180ms,
+    scale 260ms var(--ease-app),
+    filter 180ms;
+}
+
+.btn:hover {
+  background: rgb(255 255 255 / 0.16);
+}
+
+.btn:active {
+  scale: 0.97;
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.btn--accent:hover {
+  background: var(--accent);
+  filter: brightness(1.08);
+}
+
+.btn--small {
+  min-height: 36px;
+  padding-inline: 14px;
+  border-radius: 10px;
+  font-size: 14px;
+}
+
+/* The gradient tiles of the app's sidebar: Likes, Recent, Files. */
+.tile {
+  --a: #4d71ff;
+  --b: #7a4dff;
+  --base: #111224;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background:
+    radial-gradient(70% 80% at 92% 96%, color-mix(in srgb, var(--a) 46%, transparent), transparent),
+    radial-gradient(80% 90% at 96% 0%, color-mix(in srgb, var(--b) 44%, transparent), transparent),
+    radial-gradient(90% 70% at 8% 88%, color-mix(in srgb, var(--a) 24%, transparent), transparent),
+    var(--base);
+  color: rgb(255 255 255 / 0.8);
+}
+
+.tile--recent {
+  --a: #ff7a33;
+  --b: #ffa640;
+  --base: #1e110a;
+}
+
+.tile--files {
+  --a: #2ec4b6;
+  --b: #3ddc97;
+  --base: #0e1c1f;
+}
+
+.tile--accent {
+  --a: var(--accent);
+  --b: var(--accent);
+  --base: #141414;
+}
+
+.mark {
+  display: inline-block;
+  aspect-ratio: 256 / 178;
+  background: linear-gradient(170deg, var(--accent) 20%, color-mix(in srgb, var(--accent) 58%, #000));
+  mask: var(--mark) center / contain no-repeat;
+}

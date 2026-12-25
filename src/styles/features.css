@@ -1,0 +1,426 @@
+.section-head {
+  padding: clamp(96px, 13vw, 190px) calc(var(--frame) + var(--page-pad)) clamp(40px, 5vw, 72px);
+}
+
+.section-head__title {
+  max-width: 24em;
+  font-size: clamp(31px, 4.1vw, 66px);
+}
+
+.section-head__text {
+  max-width: 60ch;
+  margin-top: 22px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-soft);
+}
+
+.feature {
+  display: grid;
+}
+
+.feature__copy {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: 36px var(--page-pad);
+}
+
+.feature__title {
+  font-size: clamp(29px, 3.1vw, 50px);
+}
+
+.feature__summary {
+  max-width: 46ch;
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.55;
+  text-wrap: balance;
+  color: var(--color-soft);
+}
+
+.feature__stage {
+  position: relative;
+  min-width: 0;
+}
+
+.feature__window {
+  box-shadow: 0 40px 90px rgb(0 0 0 / 0.55);
+}
+
+.full-view {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  z-index: 2;
+  background: rgb(20 20 20 / 0.72);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(16px);
+}
+
+.full-view:hover {
+  background: rgb(52 52 52 / 0.82);
+}
+
+/* ---- Rows like tracks ---- */
+.tracks {
+  margin-inline: -12px;
+}
+
+.track {
+  display: flex;
+  gap: 14px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background-color 160ms;
+}
+
+.track:hover {
+  background: rgb(255 255 255 / 0.05);
+}
+
+.track__name {
+  padding-top: 2px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.track__detail {
+  max-width: 48ch;
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: var(--color-faint);
+}
+
+/* ---- Sources: the playlist page at the size it has on the desktop ---- */
+.feature--sources {
+  background: linear-gradient(#303030, #191919 26%, var(--color-surface) 58%);
+}
+
+.feature--sources .feature__stage {
+  height: 420px;
+}
+
+.feature--sources .feature__window {
+  position: absolute;
+  top: 0;
+  left: var(--page-pad);
+  width: 860px;
+}
+
+/* ---- Lyrics: the backdrop of the fullscreen player ---- */
+.feature--lyrics {
+  background:
+    radial-gradient(60% 90% at 100% 0%, rgb(122 122 122 / 0.5), transparent),
+    radial-gradient(70% 80% at 30% 100%, rgb(86 86 86 / 0.45), transparent),
+    #141414;
+}
+
+.feature--lyrics .feature__stage {
+  padding: 0 16px 16px;
+}
+
+.feature--lyrics .feature__stage > div {
+  max-width: 928px;
+  margin-inline: auto;
+}
+
+.karaoke {
+  display: grid;
+  gap: 26px;
+}
+
+.karaoke__line {
+  font-size: clamp(27px, 2.7vw, 42px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+}
+
+.karaoke__word {
+  background: linear-gradient(
+    90deg,
+    #fff calc(var(--sung) * 130% - 30%),
+    rgb(255 255 255 / 0.4) calc(var(--sung) * 130%)
+  );
+  background-clip: text;
+  color: transparent;
+}
+
+.karaoke__detail {
+  max-width: 46ch;
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  color: rgb(255 255 255 / 0.58);
+  transition: color 500ms;
+}
+
+.karaoke > [data-active="true"] .karaoke__detail {
+  color: rgb(255 255 255 / 0.86);
+}
+
+/* ---- Look: the home page, painted with the chosen accent ---- */
+.feature--look {
+  /* the text stands in the light here */
+  --color-faint: rgb(255 255 255 / 0.72);
+  --color-soft: rgb(255 255 255 / 0.82);
+}
+
+.feature--look > .aurora {
+  opacity: 0.34;
+}
+
+.feature--look .feature__stage {
+  height: 380px;
+}
+
+.feature--look .feature__window {
+  position: absolute;
+  top: 0;
+  left: var(--page-pad);
+  width: 860px;
+}
+
+.feature__row {
+  display: grid;
+  gap: 28px;
+}
+
+.accents {
+  display: grid;
+  gap: 18px;
+  padding: 18px 20px 20px;
+  border-radius: 20px;
+  background: rgb(24 24 24 / 0.82);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 0.07);
+  backdrop-filter: blur(24px);
+}
+
+.accents__row {
+  display: grid;
+  grid-template-columns: repeat(5, 32px);
+  gap: 16px;
+  justify-content: space-between;
+}
+
+.accents__swatch {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--c);
+  cursor: pointer;
+  transition: scale 260ms var(--ease-app);
+}
+
+.accents__swatch:hover {
+  scale: 1.1;
+}
+
+.accents__swatch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  border-radius: 50%;
+  appearance: none;
+  cursor: pointer;
+}
+
+.accents__ring {
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ---- Lightbox ---- */
+.lightbox {
+  width: min(96vw, calc(92dvh * 1440 / 789));
+  max-width: none;
+  max-height: none;
+  margin: auto;
+  overflow: visible;
+  background: none;
+}
+
+.lightbox::backdrop {
+  background: rgb(0 0 0 / 0.86);
+  backdrop-filter: blur(14px);
+}
+
+.lightbox[open] {
+  animation: lightbox-in 420ms var(--ease-app);
+}
+
+@keyframes lightbox-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.lightbox__close {
+  position: absolute;
+  top: -58px;
+  right: 0;
+  min-height: 44px;
+  width: 44px;
+  padding: 0;
+  border-radius: 12px;
+}
+
+@media (max-width: 719px) {
+  /* a phone shows the window in a sideways scroll instead of a stamp */
+  .lightbox {
+    width: 100vw;
+    padding: 0;
+    overflow-x: auto;
+  }
+
+  .lightbox .shot {
+    width: 230vw;
+  }
+
+  .lightbox__close {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+  }
+}
+
+@media (min-width: 720px) and (max-width: 1079px) {
+  .feature__copy {
+    padding-block: 48px 40px;
+  }
+
+  .feature:not(.feature--look) .feature__copy {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px;
+  }
+
+  .feature--sources .feature__stage {
+    height: 480px;
+  }
+
+  .feature--sources .feature__window {
+    width: max(860px, calc(100% - var(--page-pad) + 60px));
+  }
+}
+
+@media (min-width: 720px) {
+  .accents__row {
+    grid-template-columns: repeat(9, 32px);
+    gap: 14px;
+  }
+
+  .feature__row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+  }
+
+  .feature--look .tracks ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 20px;
+  }
+
+  .feature--look .feature__stage {
+    height: auto;
+    padding: 0 var(--page-pad) var(--page-pad);
+  }
+
+  /* the whole window is in view here already */
+  .feature--look .full-view {
+    display: none;
+  }
+
+  .feature--look .feature__window {
+    position: relative;
+    left: auto;
+    width: 100%;
+  }
+}
+
+@media (min-width: 1080px) {
+  .feature__copy {
+    padding-block: 60px 48px;
+  }
+
+  .feature--sources,
+  .feature--lyrics {
+    min-height: min(720px, 88svh);
+  }
+
+  .feature--sources {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  }
+
+  .feature--lyrics {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 8fr);
+  }
+
+  .feature--sources .feature__copy,
+  .feature--lyrics .feature__copy {
+    justify-content: space-between;
+  }
+
+  .feature--sources .feature__stage {
+    height: auto;
+  }
+
+  /* one app pixel is one page pixel */
+  .feature--sources .feature__window {
+    top: 60px;
+    left: 16px;
+    width: 1440px;
+  }
+
+  .feature--lyrics .feature__stage {
+    display: grid;
+    align-items: center;
+    padding: 48px 48px 48px 0;
+  }
+
+  .feature--lyrics .feature__stage > div {
+    width: 100%;
+  }
+}
+
+/* the windows come up as they are scrolled to */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .feature--sources .feature__window,
+    .feature--look .feature__window {
+      animation: window-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 48%;
+    }
+
+    .feature {
+      animation: page-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    @keyframes page-up {
+      from {
+        scale: 0.93;
+        opacity: 0.35;
+      }
+    }
+
+    @keyframes window-up {
+      from {
+        transform: translateY(110px);
+      }
+    }
+  }
+}

@@ -14,14 +14,14 @@ const linkPattern = /<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>
 const links = [...html.matchAll(linkPattern)];
 for (const [tag, href] of links) {
   const css = await readFile(path.join(root, 'dist', href), 'utf8');
-  html = html.replace(tag, `<style>${css}</style>`);
+  html = html.replace(tag, () => `<style>${css}</style>`);
 }
 
 if (!/id="root"/.test(html)) {
   throw new Error('prerender: #root container not found in dist/index.html');
 }
 
-html = html.replace('<div id="root"></div>', `<div id="root">${render()}</div>`);
+html = html.replace('<div id="root"></div>', () => `<div id="root">${render()}</div>`);
 
 await writeFile(distHtml, html);
 

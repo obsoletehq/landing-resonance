@@ -1,0 +1,41 @@
+/* The app's display cuts of Roboto Flex and Geist Mono (SIL Open Font License), latin only.
+   The app's text face is Apple's, so the page takes the system font instead of shipping it. */
+@font-face {
+  font-family: "Resonance Wave";
+  font-display: swap;
+  src: url("/fonts/resonance-wave.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Resonance Heading";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/resonance-heading-400.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Resonance Heading";
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/resonance-heading-700.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Resonance Mix Label";
+  font-display: swap;
+  src: url("/fonts/resonance-mix-label.woff2") format("woff2");
+  unicode-range: U+0020, U+0041-005A;
+}
+
+@font-face {
+  font-family: "Resonance Mix Number";
+  font-display: swap;
+  src: url("/fonts/resonance-mix-number.woff2") format("woff2");
+  unicode-range: U+0030-0039;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  font-display: swap;
+  src: url("/fonts/geist-mono.woff2") format("woff2");
+}

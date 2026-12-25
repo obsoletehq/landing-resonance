@@ -1,68 +1,56 @@
-import appIcon from '@/src/assets/repo/app-icon.webp';
-import featureHomeSmall from '@/src/assets/repo/feature-home-800.webp';
-import featureHome from '@/src/assets/repo/feature-home.webp';
-import featureLyricsSmall from '@/src/assets/repo/feature-lyrics-800.webp';
-import featureLyrics from '@/src/assets/repo/feature-lyrics.webp';
-import featurePlaybackSmall from '@/src/assets/repo/feature-playback-800.webp';
-import featurePlayback from '@/src/assets/repo/feature-playback.webp';
-import featureSourcesSmall from '@/src/assets/repo/feature-sources-800.webp';
-import featureSources from '@/src/assets/repo/feature-sources.webp';
-import rsMarkSmall from '@/src/assets/repo/rs-mark-64.webp';
-import rsMark from '@/src/assets/repo/rs-mark.webp';
+import type {ShotName} from '@/src/components/AppShot';
+import type {IconName} from '@/src/components/Icon';
 
 export const REPO_URL = 'https://github.com/BohdanKrakoviatskyi/Resonance';
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const LATEST_RELEASE_API =
   'https://api.github.com/repos/BohdanKrakoviatskyi/Resonance/releases/latest';
 
-export const BRAND_ASSETS = {
-  appIcon,
-  rsMark,
-  rsMarkSmall,
-};
+/** The gradients behind the sidebar tiles of the app. */
+export type Tile = 'likes' | 'recent' | 'files' | 'accent';
 
-export type FeatureCategoryId = 'sources' | 'playback' | 'lyrics' | 'customization';
+export type FeatureId = 'sources' | 'lyrics' | 'customization';
+
+export interface FeatureItem {
+  icon: IconName;
+  tile: Tile;
+  name: string;
+  detail: string;
+}
 
 export interface FeatureGroup {
-  id: FeatureCategoryId;
-  icon: string;
+  id: FeatureId;
   title: string;
   summary: string;
-  screenshot: string;
-  screenshotSmall: string;
-  fullScreenshot: string;
-  screenshotAlt: string;
-  items: {
-    icon: string;
-    name: string;
-    detail: string;
-  }[];
+  shot: ShotName;
+  shotAlt: string;
+  items: FeatureItem[];
 }
 
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     id: 'sources',
-    icon: 'library_music',
     title: 'Sources & Playlist Import',
     summary: 'YouTube Music, SoundCloud, and local audio folders in one sidebar.',
-    screenshot: featureSources,
-    screenshotSmall: featureSourcesSmall,
-    fullScreenshot: featureSources,
-    screenshotAlt:
+    shot: 'playlist',
+    shotAlt:
       'Resonance playlist view with a 20-track mix, the sidebar, and the player bar',
     items: [
       {
-        icon: 'music_note',
+        icon: 'music',
+        tile: 'likes',
         name: 'YouTube Music & SoundCloud',
         detail: 'Sign in for your likes, playlists, and mixes. Tokens stay in the OS keychain.',
       },
       {
-        icon: 'folder_open',
+        icon: 'folder',
+        tile: 'files',
         name: 'Local Audio Folders',
         detail: 'MP3, FLAC, WAV, OGG/Opus, and M4A/AAC with tags and embedded covers.',
       },
       {
-        icon: 'sync',
+        icon: 'refresh',
+        tile: 'recent',
         name: 'Import & Update from Source',
         detail:
           'Import from Spotify, Apple Music, Deezer, or Yandex Music, and pull new tracks later.',
@@ -70,58 +58,28 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     ],
   },
   {
-    id: 'playback',
-    icon: 'graphic_eq',
-    title: 'Playback & Audio Processing',
-    summary: 'Crossfades, LUFS loudness limits, parametric EQ, effects, and offline mode.',
-    screenshot: featurePlayback,
-    screenshotSmall: featurePlaybackSmall,
-    fullScreenshot: featurePlayback,
-    screenshotAlt:
-      'Resonance equalizer with presets and ten frequency bands over an open playlist',
-    items: [
-      {
-        icon: 'waves',
-        name: 'Gapless-Feel Crossfade & LUFS',
-        detail:
-          'Linear, equal-power, and S-curve crossfades with −18/−14/−11 LUFS normalization.',
-      },
-      {
-        icon: 'equalizer',
-        name: 'Parametric EQ & Effects',
-        detail:
-          'Live spectrum EQ, 0.5×–1.5× speed (keep-pitch or vinyl), reverb, Slowed + reverb, and Nightcore.',
-      },
-      {
-        icon: 'offline_pin',
-        name: 'Offline Downloads & Sleep Timer',
-        detail: 'Save YouTube Music tracks and playlists offline, play local mixes, or fade out.',
-      },
-    ],
-  },
-  {
     id: 'lyrics',
-    icon: 'lyrics',
     title: 'Synced Lyrics & Karaoke',
     summary: 'Word-by-word highlighting, custom .lrc files, and per-track timing shift.',
-    screenshot: featureLyrics,
-    screenshotSmall: featureLyricsSmall,
-    fullScreenshot: featureLyrics,
-    screenshotAlt:
+    shot: 'lyrics',
+    shotAlt:
       'Resonance fullscreen playback with the album cover and word-by-word highlighted lyrics',
     items: [
       {
         icon: 'mic',
+        tile: 'likes',
         name: 'Word-by-Word Karaoke',
         detail: 'Synchronized word-level lyric highlighting when timing data is available.',
       },
       {
-        icon: 'subtitles',
+        icon: 'fileMusic',
+        tile: 'recent',
         name: 'Custom & Enhanced LRC',
         detail: 'Load your own .lrc files (Enhanced LRC word tags supported) or swap matches.',
       },
       {
-        icon: 'schedule',
+        icon: 'time',
+        tile: 'files',
         name: 'Per-Track Timing Offset',
         detail: 'Shift lyric timing forward or backward for individual tracks.',
       },
@@ -129,28 +87,28 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
   },
   {
     id: 'customization',
-    icon: 'palette',
     title: 'Look, Feel & Integrations',
     summary: 'Cover-art themes, custom CSS, global shortcuts, Discord, and Last.fm.',
-    screenshot: featureHome,
-    screenshotSmall: featureHomeSmall,
-    fullScreenshot: featureHome,
-    screenshotAlt:
+    shot: 'home',
+    shotAlt:
       'Resonance home screen with My Wave and mixes built from cover art',
     items: [
       {
-        icon: 'code',
+        icon: 'sparkles',
+        tile: 'accent',
         name: 'Dynamic Themes & Custom CSS',
         detail:
           'Cover-sampled colors, glass and metallic styles, mini player, and CSS editor with snippets.',
       },
       {
         icon: 'keyboard',
+        tile: 'likes',
         name: 'Global Shortcuts & Languages',
         detail: 'Global mute shortcut, media keys, and English or Russian UI.',
       },
       {
-        icon: 'headphones',
+        icon: 'headphone',
+        tile: 'files',
         name: 'Discord & Last.fm',
         detail:
           'Automatic Discord Rich Presence with cover art and official Last.fm scrobbling with an offline queue.',
@@ -160,26 +118,31 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
 ];
 
 export interface ArchitecturePillar {
-  icon: string;
+  /** The big word on the cover. */
+  label: string;
+  scene: 'gear' | 'computer' | 'heart';
   title: string;
   description: string;
 }
 
 export const ARCHITECTURE_PILLARS: ArchitecturePillar[] = [
   {
-    icon: 'memory',
+    label: 'RUST',
+    scene: 'gear',
     title: 'Native, not Electron',
     description:
       'Built on Tauri 2 with a Rust core, so the installer stays small and memory use stays low. Streaming, caching, and stream resolution run in Rust without bundled yt-dlp or ffmpeg.',
   },
   {
-    icon: 'devices',
+    label: 'LOCAL',
+    scene: 'computer',
     title: 'No middleman server',
     description:
       'Everything runs on your machine. There is no Resonance account, no telemetry, and no paid tier.',
   },
   {
-    icon: 'key',
+    label: 'YOURS',
+    scene: 'heart',
     title: 'Your real libraries',
     description:
       'Sign in to YouTube Music and SoundCloud for your own likes, playlists, and mixes. Tokens stay in your OS keychain.',
@@ -187,6 +150,15 @@ export const ARCHITECTURE_PILLARS: ArchitecturePillar[] = [
 ];
 
 export type PlatformKey = 'macos' | 'windows' | 'linux';
+
+export const PLATFORMS: {key: PlatformKey; label: string; icon: IconName}[] = [
+  {key: 'macos', label: 'macOS', icon: 'apple'},
+  {key: 'windows', label: 'Windows', icon: 'windows'},
+  {key: 'linux', label: 'Linux', icon: 'linux'},
+];
+
+export const platformLabel = (key: PlatformKey) =>
+  PLATFORMS.find((platform) => platform.key === key)!.label;
 
 export interface InstallerAsset {
   label: string;
@@ -278,3 +250,21 @@ export function detectClientPlatform(): PlatformKey {
   if (hint.includes('linux') && !hint.includes('android')) return 'linux';
   return 'macos';
 }
+
+export interface Chapter {
+  /** The id of the section on the page. */
+  id: string;
+  title: string;
+  icon: IconName;
+  tile: Tile;
+}
+
+/** The page as the bottom player shows it: one chapter per section. */
+export const CHAPTERS: Chapter[] = [
+  {id: 'top', title: 'This is Resonance', icon: 'home', tile: 'accent'},
+  {id: 'sources', title: 'Sources & Playlist Import', icon: 'library', tile: 'likes'},
+  {id: 'lyrics', title: 'Synced Lyrics & Karaoke', icon: 'mic', tile: 'files'},
+  {id: 'customization', title: 'Look, Feel & Integrations', icon: 'sparkles', tile: 'accent'},
+  {id: 'architecture', title: 'Why Resonance', icon: 'heart', tile: 'likes'},
+  {id: 'download', title: 'Download', icon: 'download', tile: 'files'},
+];

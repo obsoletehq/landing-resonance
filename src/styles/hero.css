@@ -1,0 +1,335 @@
+/* ---- Title bar: scrolls away with the page, the bottom player takes over ---- */
+.titlebar {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: var(--bar);
+  padding-inline: calc(var(--frame) + 14px) calc(var(--frame) + 4px);
+}
+
+.titlebar__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.titlebar__link {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-soft);
+  transition:
+    color 160ms,
+    background-color 160ms;
+}
+
+.titlebar__link:hover {
+  background: rgb(255 255 255 / 0.07);
+  color: #fff;
+}
+
+/* ---- The sawtooth light of the app's home page ---- */
+.aurora {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  mask-image: linear-gradient(rgb(0 0 0 / 0.95), rgb(0 0 0 / 0.68) 38%, rgb(0 0 0 / 0.2) 70%, transparent);
+  pointer-events: none;
+}
+
+.aurora svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--accent);
+  filter: blur(clamp(14px, 1.7vw, 40px));
+  /* the blurred picture moves as a whole: animating the shape would blur it anew every frame */
+  animation: aurora-drift 16s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* along the teeth, so the light seems to travel */
+@keyframes aurora-drift {
+  from {
+    transform: translate(-2.1%, 1.7%);
+  }
+  to {
+    transform: translate(3.8%, -3.1%);
+  }
+}
+
+/* ---- Stage: the poster that zooms out into the real app window ---- */
+.stage {
+  position: relative;
+  padding-top: var(--bar);
+  container-type: inline-size;
+}
+
+.scene {
+  position: relative;
+  display: grid;
+  margin-inline: var(--frame);
+  /* "Resonance" is 6.55em of ink in the wave cut: the name spans the whole page */
+  --title: calc((100cqw - 2 * var(--frame) - 2 * var(--page-pad)) / 6.56);
+  --page-height: calc(100svh - var(--bar) - var(--frame));
+}
+
+.hero,
+.hero__copy,
+.hero__orb {
+  grid-area: 1 / 1;
+}
+
+.hero {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--page-radius);
+  background: var(--color-surface);
+}
+
+.hero__copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: var(--page-height);
+  padding: 48px var(--page-pad) 28px;
+}
+
+.hero__title {
+  align-self: flex-start;
+  font-family: var(--font-wave);
+  font-weight: 400;
+  line-height: 0.93;
+  white-space: nowrap;
+}
+
+.hero__line {
+  display: block;
+  overflow: clip;
+}
+
+.hero__line > span {
+  display: block;
+  animation: line-up 900ms var(--ease-app) both;
+}
+
+.hero__line--lead {
+  font-size: calc(var(--title) * 0.625);
+}
+
+.hero__line--name {
+  /* pulled left by the bearing of the R, so its stem stands under the T */
+  margin-left: -0.079em;
+  font-size: var(--title);
+  color: var(--accent);
+}
+
+.hero__line--name > span {
+  animation-delay: 70ms;
+}
+
+@keyframes line-up {
+  from {
+    transform: translateY(104%);
+  }
+}
+
+.hero__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 26px;
+}
+
+.hero__foot .btn {
+  flex: 1 1 auto;
+}
+
+.hero__orb {
+  z-index: 3;
+  align-self: start;
+  justify-self: center;
+  width: min(92vw, 54svh, 620px);
+  margin-top: 9svh;
+  aspect-ratio: 390 / 211;
+}
+
+.orb {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.scene__window {
+  grid-row: 2;
+  margin-top: var(--frame);
+}
+
+.shot {
+  position: relative;
+  overflow: clip;
+  aspect-ratio: 1440 / 789;
+  /* the corner of a macOS window, a little over its 15px so no black shows */
+  border-radius: calc(100% * 17 / 1440) / calc(100% * 17 / 789);
+  background: #000;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* every accent-colored pixel of the screenshot, painted with the page's accent */
+.shot__accent {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  mask-size: 100% 100%;
+}
+
+/* where My Wave draws its orb: 390x211 at (1020, 48) of a 1440x789 window */
+.shot__orb {
+  position: absolute;
+  top: calc(100% * 48 / 789);
+  left: calc(100% * 1020 / 1440);
+  width: calc(100% * 390 / 1440);
+  height: calc(100% * 211 / 789);
+}
+
+.stage__halo {
+  display: none;
+}
+
+@media (min-width: 720px) {
+  .hero__foot {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 48px;
+    margin-top: 30px;
+  }
+
+  .hero__foot .btn {
+    flex: none;
+  }
+
+  .hero__copy {
+    padding-bottom: 36px;
+  }
+}
+
+@media (min-width: 960px) {
+  .hero__orb {
+    justify-self: end;
+    width: min(56vw, 88svh);
+    margin: 3svh 3vw 0 0;
+  }
+}
+
+/* With room for it the scene is pinned, and useHeroZoom drives it from the scroll position. */
+@media (min-width: 960px) and (min-height: 560px) and (prefers-reduced-motion: no-preference) {
+  .stage {
+    height: 250svh;
+    padding-top: 0;
+  }
+
+  .stage__pin {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    overflow: clip;
+  }
+
+  .scene {
+    position: absolute;
+    inset: var(--bar) 0 auto;
+    display: block;
+    transform-origin: 50% 0;
+    will-change: transform;
+    /* a short window must keep room for the orb */
+    --title: min(
+      calc((100cqw - 2 * var(--frame) - 2 * var(--page-pad)) / 6.56),
+      calc(var(--page-height) * 0.3)
+    );
+    /* the orb rests on the lowercase tops of the name */
+    --orb-floor: calc(var(--page-height) - 158px - var(--title) * 0.57);
+    --orb-width: min(60cqw, calc(var(--orb-floor) * 1.8));
+  }
+
+  .scene__window {
+    position: absolute;
+    inset: 0 0 auto;
+    margin: 0;
+    opacity: 0;
+  }
+
+  .scene__window .shot__orb {
+    display: none;
+  }
+
+  .hero {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--page-height);
+    will-change: opacity;
+  }
+
+  .hero__copy {
+    position: absolute;
+    inset: 0 0 auto;
+    height: var(--page-height);
+    min-height: 0;
+  }
+
+  .hero__title {
+    transform-origin: 0 0;
+    will-change: transform, opacity;
+  }
+
+  .hero__orb {
+    position: absolute;
+    top: calc(var(--orb-floor) - var(--orb-width) * 211 / 390);
+    right: clamp(0px, 3vw, 72px);
+    width: var(--orb-width);
+    margin: 0;
+    transform-origin: 0 0;
+    will-change: transform;
+  }
+
+  /* the light of the page stays on behind the window */
+  .stage__halo {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: block;
+    width: 118vw;
+    height: 76vw;
+    opacity: 0;
+    translate: -50% -46%;
+    will-change: opacity;
+  }
+
+  .stage__halo .aurora {
+    opacity: 0.34;
+    mask-image: radial-gradient(closest-side, #000 30%, transparent);
+  }
+
+  .stage__halo svg {
+    filter: blur(44px);
+  }
+}
