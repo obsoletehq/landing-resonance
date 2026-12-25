@@ -62,14 +62,14 @@ export function FeaturesSection() {
                     transition={EXPRESSIVE_SPRING}
                     className="group relative overflow-hidden rounded-2xl border border-white/[0.14] bg-[#0e1114] shadow-[0_28px_70px_-24px_rgba(0,0,0,0.85)]"
                   >
-                    <div className="aspect-[16/10] w-full overflow-hidden">
+                    <div className="aspect-[1856/1016] w-full overflow-hidden">
                       <img
                         src={group.screenshot}
-                        srcSet={`${group.screenshotSmall} 800w, ${group.screenshot} 1440w`}
+                        srcSet={`${group.screenshotSmall} 928w, ${group.screenshot} 1856w`}
                         sizes="(min-width: 1024px) 620px, (min-width: 640px) 88vw, 92vw"
                         alt={group.screenshotAlt}
-                        width={1440}
-                        height={900}
+                        width={1856}
+                        height={1016}
                         loading="lazy"
                         decoding="async"
                         className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
@@ -173,8 +173,8 @@ export function FeaturesSection() {
               <img
                 src={lightboxGroup.fullScreenshot}
                 alt={lightboxGroup.screenshotAlt}
-                width={1600}
-                height={1000}
+                width={1856}
+                height={1016}
                 decoding="async"
                 className="max-h-[82vh] w-full rounded-2xl border border-white/[0.16] bg-stone-950 object-contain shadow-2xl"
               />

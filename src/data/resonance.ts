@@ -1,4 +1,6 @@
 import appIcon from '@/src/assets/repo/app-icon.webp';
+import featureHomeSmall from '@/src/assets/repo/feature-home-800.webp';
+import featureHome from '@/src/assets/repo/feature-home.webp';
 import featureLyricsSmall from '@/src/assets/repo/feature-lyrics-800.webp';
 import featureLyrics from '@/src/assets/repo/feature-lyrics.webp';
 import featurePlaybackSmall from '@/src/assets/repo/feature-playback-800.webp';
@@ -7,9 +9,6 @@ import featureSourcesSmall from '@/src/assets/repo/feature-sources-800.webp';
 import featureSources from '@/src/assets/repo/feature-sources.webp';
 import rsMarkSmall from '@/src/assets/repo/rs-mark-64.webp';
 import rsMark from '@/src/assets/repo/rs-mark.webp';
-import screenshotLibrarySmall from '@/src/assets/repo/screenshot-1-800.webp';
-import screenshotLibrary from '@/src/assets/repo/screenshot-1.webp';
-import screenshotLyrics from '@/src/assets/repo/screenshot-2.webp';
 
 export const REPO_URL = 'https://github.com/BohdanKrakoviatskyi/Resonance';
 export const RELEASES_URL = `${REPO_URL}/releases`;
@@ -48,9 +47,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     summary: 'YouTube Music, SoundCloud, and local audio folders in one sidebar.',
     screenshot: featureSources,
     screenshotSmall: featureSourcesSmall,
-    fullScreenshot: screenshotLibrary,
+    fullScreenshot: featureSources,
     screenshotAlt:
-      'Resonance home screen with My Wave, six generated mixes, and the player bar',
+      'Resonance playlist view with a 20-track mix, the sidebar, and the player bar',
     items: [
       {
         icon: 'music_note',
@@ -77,9 +76,9 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     summary: 'Crossfades, LUFS loudness limits, parametric EQ, effects, and offline mode.',
     screenshot: featurePlayback,
     screenshotSmall: featurePlaybackSmall,
-    fullScreenshot: screenshotLibrary,
+    fullScreenshot: featurePlayback,
     screenshotAlt:
-      'Resonance player bar with waveform scrubber and transport controls under the play queue',
+      'Resonance equalizer with presets and ten frequency bands over an open playlist',
     items: [
       {
         icon: 'waves',
@@ -107,7 +106,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     summary: 'Word-by-word highlighting, custom .lrc files, and per-track timing shift.',
     screenshot: featureLyrics,
     screenshotSmall: featureLyricsSmall,
-    fullScreenshot: screenshotLyrics,
+    fullScreenshot: featureLyrics,
     screenshotAlt:
       'Resonance fullscreen playback with the album cover and word-by-word highlighted lyrics',
     items: [
@@ -133,11 +132,11 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     icon: 'palette',
     title: 'Look, Feel & Integrations',
     summary: 'Cover-art themes, custom CSS, global shortcuts, Discord, and Last.fm.',
-    screenshot: screenshotLibrary,
-    screenshotSmall: screenshotLibrarySmall,
-    fullScreenshot: screenshotLibrary,
+    screenshot: featureHome,
+    screenshotSmall: featureHomeSmall,
+    fullScreenshot: featureHome,
     screenshotAlt:
-      'Full Resonance desktop window showing the My Wave home screen and your mixes',
+      'Resonance home screen with My Wave and mixes built from cover art',
     items: [
       {
         icon: 'code',
