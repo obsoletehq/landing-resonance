@@ -50,7 +50,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     screenshotSmall: featureSourcesSmall,
     fullScreenshot: screenshotLibrary,
     screenshotAlt:
-      'Resonance window with the Favorites playlist of 216 tracks next to the synced lyrics panel',
+      'Resonance home screen with My Wave, six generated mixes, and the player bar',
     items: [
       {
         icon: 'music_note',
@@ -137,7 +137,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
     screenshotSmall: screenshotLibrarySmall,
     fullScreenshot: screenshotLibrary,
     screenshotAlt:
-      'Full Resonance desktop window showing cover-derived glass colors and the now-playing panel',
+      'Full Resonance desktop window showing the My Wave home screen and your mixes',
     items: [
       {
         icon: 'code',

@@ -17,7 +17,7 @@ Windows 10/11 (.exe, .msi), macOS on Apple Silicon (.dmg), and Linux (.AppImage,
 
 ## Links
 
-- [Resonance product site](https://music.rell.tech/): features, architecture notes, and platform downloads.
+- [Resonance product site](https://music.obsolete.cv/): features, architecture notes, and platform downloads.
 - [Latest release downloads](https://github.com/BohdanKrakoviatskyi/Resonance/releases): every installer for the current version.
 - [Source repository](https://github.com/BohdanKrakoviatskyi/Resonance): the full Tauri and Rust codebase under the open-source license.
 - [Build from source](https://github.com/BohdanKrakoviatskyi/Resonance/releases): `git clone`, then `npm install` and `npx tauri build`.
@@ -25,4 +25,4 @@ Windows 10/11 (.exe, .msi), macOS on Apple Silicon (.dmg), and Linux (.AppImage,
 
 ## Notes for agents
 
-Resonance has no web API, no account system, and no telemetry. The only machine-readable resources are this file and the site itself at https://music.rell.tech/. Downloads link directly to GitHub release assets.
+Resonance has no web API, no account system, and no telemetry. The only machine-readable resources are this file and the site itself at https://music.obsolete.cv/. Downloads link directly to GitHub release assets.
