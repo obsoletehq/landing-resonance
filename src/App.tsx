@@ -4,7 +4,6 @@ import {DownloadSection} from '@/src/components/DownloadSection';
 import {FeaturesSection} from '@/src/components/FeaturesSection';
 import {Footer} from '@/src/components/Footer';
 import {Hero} from '@/src/components/Hero';
-import {PlayerBar} from '@/src/components/PlayerBar';
 import {TitleBar} from '@/src/components/TitleBar';
 import {useLatestRelease} from '@/src/lib/release';
 
@@ -20,7 +19,6 @@ export default function App() {
         <DownloadSection release={release} />
       </main>
       <Footer />
-      <PlayerBar version={release.version} />
     </MotionConfig>
   );
 }

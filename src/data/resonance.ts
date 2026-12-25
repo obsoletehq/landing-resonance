@@ -250,21 +250,3 @@ export function detectClientPlatform(): PlatformKey {
   if (hint.includes('linux') && !hint.includes('android')) return 'linux';
   return 'macos';
 }
-
-export interface Chapter {
-  /** The id of the section on the page. */
-  id: string;
-  title: string;
-  icon: IconName;
-  tile: Tile;
-}
-
-/** The page as the bottom player shows it: one chapter per section. */
-export const CHAPTERS: Chapter[] = [
-  {id: 'top', title: 'This is Resonance', icon: 'home', tile: 'accent'},
-  {id: 'sources', title: 'Sources & Playlist Import', icon: 'library', tile: 'likes'},
-  {id: 'lyrics', title: 'Synced Lyrics & Karaoke', icon: 'mic', tile: 'files'},
-  {id: 'customization', title: 'Look, Feel & Integrations', icon: 'sparkles', tile: 'accent'},
-  {id: 'architecture', title: 'Why Resonance', icon: 'heart', tile: 'likes'},
-  {id: 'download', title: 'Download', icon: 'download', tile: 'files'},
-];

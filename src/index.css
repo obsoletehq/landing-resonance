@@ -4,7 +4,6 @@
 @import "./styles/hero.css" layer(components);
 @import "./styles/features.css" layer(components);
 @import "./styles/sections.css" layer(components);
-@import "./styles/player.css" layer(components);
 
 /* Registered, so a new accent fades in everywhere at once. */
 @property --accent {

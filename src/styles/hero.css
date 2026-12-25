@@ -1,4 +1,4 @@
-/* ---- Title bar: scrolls away with the page, the bottom player takes over ---- */
+/* ---- Title bar: scrolls away with the page ---- */
 .titlebar {
   position: absolute;
   inset: 0 0 auto;
