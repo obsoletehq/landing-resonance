@@ -1,3 +1,4 @@
+import {Analytics} from '@vercel/analytics/react';
 import {MotionConfig} from 'motion/react';
 import {ArchitectureSection} from '@/src/components/ArchitectureSection';
 import {DownloadSection} from '@/src/components/DownloadSection';
@@ -19,6 +20,7 @@ export default function App() {
         <DownloadSection release={release} />
       </main>
       <Footer />
+      <Analytics />
     </MotionConfig>
   );
 }

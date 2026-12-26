@@ -124,11 +124,11 @@ export interface ArchitecturePillar {
 
 export const ARCHITECTURE_PILLARS: ArchitecturePillar[] = [
   {
-    label: 'RUST',
+    label: 'LIGHT',
     scene: 'gear',
-    title: 'Native, not Electron',
+    title: 'Light, optimized, and free',
     description:
-      'Written in Rust on GPUI, the UI framework behind Zed, with no web view or Electron runtime. Streaming, caching, and stream resolution run in Rust without bundled yt-dlp or ffmpeg.',
+      'Uses very little memory and is highly optimized: a native app, not Electron. Completely free, with no paid tier.',
   },
   {
     label: 'LOCAL',

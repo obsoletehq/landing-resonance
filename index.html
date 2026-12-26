@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Resonance | Native Desktop Music Player for YouTube Music & SoundCloud</title>
+    <title>Resonance — Free Music Player for YouTube Music & SoundCloud</title>
     <meta
       name="description"
-      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Written in Rust on GPUI, with synced lyrics, a 10-band equalizer, and no Electron or middleman servers."
+      content="Free, lightweight music player for YouTube Music, SoundCloud, and local files, with synced lyrics and a 10-band equalizer. For macOS, Windows, and Linux."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://music.obsolete.cv/" />
@@ -14,10 +14,10 @@
     <meta name="color-scheme" content="dark" />
 
     <meta property="og:site_name" content="Resonance" />
-    <meta property="og:title" content="Resonance | Native Desktop Music Player" />
+    <meta property="og:title" content="Resonance — Free Native Music Player" />
     <meta
       property="og:description"
-      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Written in Rust on GPUI."
+      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Light on memory, optimized, and completely free."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://music.obsolete.cv/" />
@@ -26,14 +26,15 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="The Resonance desktop player home screen with My Wave, mixes, and the player bar" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Resonance | Native Desktop Music Player" />
+    <meta name="twitter:title" content="Resonance — Free Native Music Player" />
     <meta
       name="twitter:description"
-      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Written in Rust on GPUI."
+      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Light on memory, optimized, and completely free."
     />
     <meta name="twitter:image" content="https://music.obsolete.cv/og.jpg" />
 
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <link
@@ -66,14 +67,26 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Resonance",
+        "alternateName": "Resonance Music Player",
+        "url": "https://music.obsolete.cv/"
+      }
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "Resonance",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
-        "description": "A fast, native desktop music player for YouTube Music, SoundCloud, and local audio files, written in Rust with GPUI.",
+        "description": "A fast, native desktop music player for YouTube Music, SoundCloud, and local audio files. Light on memory, highly optimized, and completely free.",
         "url": "https://music.obsolete.cv/",
         "downloadUrl": "https://github.com/obsoletehq/resonance/releases",
         "softwareVersion": "1.0.0",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "sameAs": "https://github.com/obsoletehq/resonance",
         "screenshot": "https://music.obsolete.cv/og.jpg",
         "offers": {
           "@type": "Offer",

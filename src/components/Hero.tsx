@@ -51,8 +51,9 @@ export function Hero() {
             </h1>
             <div ref={foot} className="hero__foot">
               <p className="max-w-[60ch] text-[17px] leading-[1.6] text-soft">
-                A fast, native music player for YouTube Music, SoundCloud, and your own files. Built
-                in Rust on GPUI with synced lyrics, a 10-band equalizer, and no middleman server.
+                A fast, native music player for YouTube Music, SoundCloud, and your own files. Light on
+                memory, highly optimized, and completely free, with synced lyrics, a 10-band equalizer,
+                and no middleman server.
               </p>
               <div className="flex flex-wrap gap-2.5 min-[720px]:flex-none min-[720px]:flex-nowrap">
                 <a href="#download" className="btn btn--accent">
