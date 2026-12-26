@@ -25,17 +25,13 @@ type Installer = Omit<InstallerAsset, 'filename' | 'url'> & {suffix: string};
 /** What to look for among the files of a release, best choice first. */
 const INSTALLERS: Record<PlatformKey, Installer[]> = {
   macos: [
-    {suffix: '.dmg', label: 'macOS (Apple Silicon)', format: '.dmg', architecture: 'aarch64', primary: true},
-    {suffix: '.app.tar.gz', label: 'macOS App Archive', format: '.app.tar.gz', architecture: 'aarch64'},
+    {suffix: '_macos-arm64.dmg', label: 'macOS (Apple Silicon)', format: '.dmg', architecture: 'arm64', primary: true},
   ],
   windows: [
-    {suffix: '.exe', label: 'Windows Installer', format: '.exe', architecture: 'x64', primary: true},
-    {suffix: '.msi', label: 'Windows MSI Package', format: '.msi', architecture: 'x64'},
+    {suffix: '_x64.exe', label: 'Windows Installer', format: '.exe', architecture: 'x64', primary: true},
   ],
   linux: [
-    {suffix: '.AppImage', label: 'Universal AppImage', format: '.AppImage', architecture: 'amd64', primary: true},
-    {suffix: '.deb', label: 'Debian / Ubuntu', format: '.deb', architecture: 'amd64'},
-    {suffix: '.rpm', label: 'Fedora / RHEL', format: '.rpm', architecture: 'x86_64'},
+    {suffix: '_linux_x64.AppImage', label: 'Linux AppImage', format: '.AppImage', architecture: 'x64', primary: true},
   ],
 };
 
@@ -43,16 +39,14 @@ function parseRelease(payload: GitHubRelease): ReleaseData | null {
   const files = payload.assets ?? [];
   if (!payload.tag_name || files.length === 0) return null;
 
-  const find = (platform: PlatformKey): InstallerAsset[] => {
-    const found = INSTALLERS[platform].flatMap(({suffix, ...installer}) => {
+  const find = (platform: PlatformKey): InstallerAsset[] =>
+    INSTALLERS[platform].flatMap(({suffix, ...installer}) => {
       const asset = files.find(({name}) => name.endsWith(suffix));
       return asset ? [{...installer, filename: asset.name, url: asset.browser_download_url}] : [];
     });
-    return found.length > 0 ? found : DEFAULT_RELEASE.platforms[platform];
-  };
 
   return {
-    version: payload.tag_name,
+    version: payload.tag_name.replace(/^resonance-/, ''),
     publishedDate: payload.published_at
       ? new Intl.DateTimeFormat('en-US', {month: 'short', day: 'numeric', year: 'numeric'}).format(
           new Date(payload.published_at),

@@ -1,4 +1,4 @@
-import {AnimatePresence, motion} from 'motion/react';
+import {motion} from 'motion/react';
 import {useEffect, useRef, useState, type KeyboardEvent} from 'react';
 import {Heading} from '@/src/components/Heading';
 import {Icon} from '@/src/components/Icon';
@@ -14,7 +14,7 @@ import {
 } from '@/src/data/resonance';
 
 const BUILD_COMMAND =
-  'git clone https://github.com/BohdanKrakoviatskyi/Resonance.git && cd Resonance && npm install && npx tauri build';
+  'git clone https://github.com/obsoletehq/resonance.git && cd resonance && cargo build --release';
 
 /** Downloads as a settings window of the app: platforms on the left, their installers in rows. */
 export function DownloadSection({release}: {release: ReleaseData}) {
@@ -119,34 +119,36 @@ export function DownloadSection({release}: {release: ReleaseData}) {
             </p>
           </div>
 
-          <AnimatePresence mode="popLayout" initial={false}>
-            <motion.ul
-              key={platform}
-              initial={{opacity: 0, y: 8}}
-              animate={{opacity: 1, y: 0}}
-              exit={{opacity: 0}}
-              transition={{duration: 0.32, ease: [0.22, 1, 0.36, 1]}}
-              className="settings__rows"
-            >
-              {release.platforms[platform].map((asset) => (
-                <li key={asset.filename} className="settings__row">
+          <ul key={platform} className="settings__rows">
+              {release.platforms[platform].length === 0 ? (
+                <li className="settings__row">
                   <div className="min-w-0">
-                    <p className="text-[15px] font-medium">{asset.label}</p>
-                    <p className="mt-1 truncate font-mono text-[12.5px] text-faint">
-                      {asset.filename}
+                    <p className="text-[15px] font-medium">No installer in this release</p>
+                    <p className="mt-1 text-[13px] text-faint">
+                      Check all releases or build from source.
                     </p>
                   </div>
-                  <a
-                    href={asset.url}
-                    className={`btn btn--small ${asset.primary ? 'btn--accent' : ''}`}
-                  >
-                    <Icon name="download" size={17} />
-                    Download {asset.format}
-                  </a>
                 </li>
-              ))}
-            </motion.ul>
-          </AnimatePresence>
+              ) : (
+                release.platforms[platform].map((asset) => (
+                  <li key={asset.filename} className="settings__row">
+                    <div className="min-w-0">
+                      <p className="text-[15px] font-medium">{asset.label}</p>
+                      <p className="mt-1 truncate font-mono text-[12.5px] text-faint">
+                        {asset.filename}
+                      </p>
+                    </div>
+                    <a
+                      href={asset.url}
+                      className={`btn btn--small ${asset.primary ? 'btn--accent' : ''}`}
+                    >
+                      <Icon name="download" size={17} />
+                      Download {asset.format}
+                    </a>
+                  </li>
+                ))
+              )}
+          </ul>
 
           <BuildFromSource />
         </div>
@@ -175,7 +177,9 @@ function BuildFromSource() {
       <div className="settings__row">
         <div>
           <p className="text-[15px] font-medium">Build from source</p>
-          <p className="mt-1 text-[13px] text-faint">Requires Rust and Node.js.</p>
+          <p className="mt-1 text-[13px] text-faint">
+            Requires Rust, CMake, and a C/C++ toolchain.
+          </p>
         </div>
         <button type="button" className="btn btn--small" onClick={copy}>
           <Icon name={copied ? 'check' : 'copy'} size={16} className={copied ? 'text-accent' : ''} />

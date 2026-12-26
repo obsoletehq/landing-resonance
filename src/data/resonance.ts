@@ -1,10 +1,10 @@
 import type {ShotName} from '@/src/components/AppShot';
 import type {IconName} from '@/src/components/Icon';
 
-export const REPO_URL = 'https://github.com/BohdanKrakoviatskyi/Resonance';
+export const REPO_URL = 'https://github.com/obsoletehq/resonance';
 export const RELEASES_URL = `${REPO_URL}/releases`;
 export const LATEST_RELEASE_API =
-  'https://api.github.com/repos/BohdanKrakoviatskyi/Resonance/releases/latest';
+  'https://api.github.com/repos/obsoletehq/resonance/releases/latest';
 
 /** The gradients behind the sidebar tiles of the app. */
 export type Tile = 'likes' | 'recent' | 'files' | 'accent';
@@ -30,7 +30,7 @@ export interface FeatureGroup {
 export const FEATURE_GROUPS: FeatureGroup[] = [
   {
     id: 'sources',
-    title: 'Sources & Playlist Import',
+    title: 'Sources & Playback',
     summary: 'YouTube Music, SoundCloud, and local audio folders in one sidebar.',
     shot: 'playlist',
     shotAlt:
@@ -40,7 +40,7 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
         icon: 'music',
         tile: 'likes',
         name: 'YouTube Music & SoundCloud',
-        detail: 'Sign in for your likes, playlists, and mixes. Tokens stay in the OS keychain.',
+        detail: 'Search, browse your library, and sign in through the built-in sign-in window.',
       },
       {
         icon: 'folder',
@@ -51,44 +51,43 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         icon: 'refresh',
         tile: 'recent',
-        name: 'Import & Update from Source',
-        detail:
-          'Import from Spotify, Apple Music, Deezer, or Yandex Music, and pull new tracks later.',
+        name: 'Offline Cache',
+        detail: 'Tracks you play are cached for offline listening, with a configurable size limit.',
       },
     ],
   },
   {
     id: 'lyrics',
-    title: 'Synced Lyrics & Karaoke',
-    summary: 'Word-by-word highlighting, custom .lrc files, and per-track timing shift.',
+    title: 'Lyrics & Transcription',
+    summary: 'Synced lyrics from lyric providers, plus on-device Whisper transcription.',
     shot: 'lyrics',
     shotAlt:
-      'Resonance fullscreen playback with the album cover and word-by-word highlighted lyrics',
+      'Resonance fullscreen playback with the album cover and highlighted lyrics',
     items: [
       {
         icon: 'mic',
         tile: 'likes',
-        name: 'Word-by-Word Karaoke',
-        detail: 'Synchronized word-level lyric highlighting when timing data is available.',
+        name: 'Synced Lyrics',
+        detail: 'Synced lyrics shown alongside the music in the player.',
       },
       {
         icon: 'fileMusic',
         tile: 'recent',
-        name: 'Custom & Enhanced LRC',
-        detail: 'Load your own .lrc files (Enhanced LRC word tags supported) or swap matches.',
+        name: 'On-Device Transcription',
+        detail: 'Transcribe any track locally with Whisper, with models downloaded on demand.',
       },
       {
-        icon: 'time',
+        icon: 'expand',
         tile: 'files',
-        name: 'Per-Track Timing Offset',
-        detail: 'Shift lyric timing forward or backward for individual tracks.',
+        name: 'Fullscreen Player',
+        detail: 'Fullscreen playback with animated cover art.',
       },
     ],
   },
   {
     id: 'customization',
-    title: 'Look, Feel & Integrations',
-    summary: 'Cover-art themes, custom CSS, global shortcuts, Discord, and Last.fm.',
+    title: 'Sound & Integrations',
+    summary: 'A 10-band equalizer, playback effects, global shortcuts, Discord, and multiple languages.',
     shot: 'home',
     shotAlt:
       'Resonance home screen with My Wave and mixes built from cover art',
@@ -96,22 +95,20 @@ export const FEATURE_GROUPS: FeatureGroup[] = [
       {
         icon: 'sparkles',
         tile: 'accent',
-        name: 'Dynamic Themes & Custom CSS',
-        detail:
-          'Cover-sampled colors, glass and metallic styles, mini player, and CSS editor with snippets.',
+        name: 'Equalizer & Effects',
+        detail: '10-band equalizer, playback speed, pitch, and reverb.',
       },
       {
         icon: 'keyboard',
         tile: 'likes',
         name: 'Global Shortcuts & Languages',
-        detail: 'Global mute shortcut, media keys, and English or Russian UI.',
+        detail: 'Global shortcuts, media keys, and multiple UI languages.',
       },
       {
         icon: 'headphone',
         tile: 'files',
-        name: 'Discord & Last.fm',
-        detail:
-          'Automatic Discord Rich Presence with cover art and official Last.fm scrobbling with an offline queue.',
+        name: 'Discord Presence',
+        detail: 'Automatic Discord Rich Presence showing the track you are playing.',
       },
     ],
   },
@@ -131,7 +128,7 @@ export const ARCHITECTURE_PILLARS: ArchitecturePillar[] = [
     scene: 'gear',
     title: 'Native, not Electron',
     description:
-      'Built on Tauri 2 with a Rust core, so the installer stays small and memory use stays low. Streaming, caching, and stream resolution run in Rust without bundled yt-dlp or ffmpeg.',
+      'Written in Rust on GPUI, the UI framework behind Zed, with no web view or Electron runtime. Streaming, caching, and stream resolution run in Rust without bundled yt-dlp or ffmpeg.',
   },
   {
     label: 'LOCAL',
@@ -177,25 +174,18 @@ export interface ReleaseData {
 }
 
 export const DEFAULT_RELEASE: ReleaseData = {
-  version: 'v0.17.1',
-  publishedDate: 'Nov 21, 2026',
-  releaseUrl: `${RELEASES_URL}/tag/v0.17.1`,
+  version: 'v1.0.0',
+  publishedDate: 'Dec 25, 2026',
+  releaseUrl: `${RELEASES_URL}/tag/resonance-v1.0.0`,
   platforms: {
     macos: [
       {
         label: 'macOS (Apple Silicon)',
         format: '.dmg',
-        architecture: 'aarch64',
-        filename: 'Resonance_0.17.1_aarch64.dmg',
-        url: `${RELEASES_URL}/download/v0.17.1/Resonance_0.17.1_aarch64.dmg`,
+        architecture: 'arm64',
+        filename: 'Resonance_1.0.0_macos-arm64.dmg',
+        url: `${RELEASES_URL}/download/resonance-v1.0.0/Resonance_1.0.0_macos-arm64.dmg`,
         primary: true,
-      },
-      {
-        label: 'macOS App Archive',
-        format: '.app.tar.gz',
-        architecture: 'aarch64',
-        filename: 'Resonance_aarch64.app.tar.gz',
-        url: `${RELEASES_URL}/download/v0.17.1/Resonance_aarch64.app.tar.gz`,
       },
     ],
     windows: [
@@ -203,40 +193,19 @@ export const DEFAULT_RELEASE: ReleaseData = {
         label: 'Windows Installer',
         format: '.exe',
         architecture: 'x64',
-        filename: 'Resonance_0.17.1_x64-setup.exe',
-        url: `${RELEASES_URL}/download/v0.17.1/Resonance_0.17.1_x64-setup.exe`,
+        filename: 'Resonance_1.0.0_x64.exe',
+        url: `${RELEASES_URL}/download/resonance-v1.0.0/Resonance_1.0.0_x64.exe`,
         primary: true,
-      },
-      {
-        label: 'Windows MSI Package',
-        format: '.msi',
-        architecture: 'x64',
-        filename: 'Resonance_0.17.1_x64_en-US.msi',
-        url: `${RELEASES_URL}/download/v0.17.1/Resonance_0.17.1_x64_en-US.msi`,
       },
     ],
     linux: [
       {
-        label: 'Universal AppImage',
+        label: 'Linux AppImage',
         format: '.AppImage',
-        architecture: 'amd64',
-        filename: 'Resonance_0.17.1_amd64.AppImage',
-        url: `${RELEASES_URL}/download/v0.17.1/Resonance_0.17.1_amd64.AppImage`,
+        architecture: 'x64',
+        filename: 'Resonance_1.0.0_linux_x64.AppImage',
+        url: `${RELEASES_URL}/download/resonance-v1.0.0/Resonance_1.0.0_linux_x64.AppImage`,
         primary: true,
-      },
-      {
-        label: 'Debian / Ubuntu',
-        format: '.deb',
-        architecture: 'amd64',
-        filename: 'Resonance_0.17.1_amd64.deb',
-        url: `${RELEASES_URL}/download/v0.17.1/Resonance_0.17.1_amd64.deb`,
-      },
-      {
-        label: 'Fedora / RHEL',
-        format: '.rpm',
-        architecture: 'x86_64',
-        filename: 'Resonance-0.17.1-1.x86_64.rpm',
-        url: `${RELEASES_URL}/download/v0.17.1/Resonance-0.17.1-1.x86_64.rpm`,
       },
     ],
   },

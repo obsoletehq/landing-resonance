@@ -6,7 +6,7 @@
     <title>Resonance | Native Desktop Music Player for YouTube Music & SoundCloud</title>
     <meta
       name="description"
-      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Built with Tauri 2 and a Rust core, with synced lyrics, a parametric EQ, and no Electron or middleman servers."
+      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Written in Rust on GPUI, with synced lyrics, a 10-band equalizer, and no Electron or middleman servers."
     />
     <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://music.obsolete.cv/" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Resonance | Native Desktop Music Player" />
     <meta
       property="og:description"
-      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Built with Tauri 2 and Rust."
+      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Written in Rust on GPUI."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://music.obsolete.cv/" />
@@ -29,7 +29,7 @@
     <meta name="twitter:title" content="Resonance | Native Desktop Music Player" />
     <meta
       name="twitter:description"
-      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Built with Tauri 2 and Rust."
+      content="A fast, native music player for YouTube Music, SoundCloud, and your own files. Written in Rust on GPUI."
     />
     <meta name="twitter:image" content="https://music.obsolete.cv/og.jpg" />
 
@@ -70,10 +70,10 @@
         "name": "Resonance",
         "applicationCategory": "MultimediaApplication",
         "operatingSystem": "Windows 10, Windows 11, macOS, Linux",
-        "description": "A fast, native desktop music player for YouTube Music, SoundCloud, and local audio files, built with Tauri 2 and a Rust core.",
+        "description": "A fast, native desktop music player for YouTube Music, SoundCloud, and local audio files, written in Rust with GPUI.",
         "url": "https://music.obsolete.cv/",
-        "downloadUrl": "https://github.com/BohdanKrakoviatskyi/Resonance/releases",
-        "softwareVersion": "0.17.1",
+        "downloadUrl": "https://github.com/obsoletehq/resonance/releases",
+        "softwareVersion": "1.0.0",
         "screenshot": "https://music.obsolete.cv/og.jpg",
         "offers": {
           "@type": "Offer",
@@ -83,8 +83,8 @@
         "featureList": [
           "YouTube Music and SoundCloud libraries",
           "Local audio folder support",
-          "Synced word-by-word lyrics",
-          "Parametric equalizer and crossfade",
+          "Synced lyrics and on-device Whisper transcription",
+          "10-band equalizer and playback effects",
           "No Electron runtime, no account, no telemetry"
         ]
       }

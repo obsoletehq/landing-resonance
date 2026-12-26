@@ -1,6 +1,6 @@
 {
   "name": "Resonance",
-  "description": "A fast, native desktop music player for YouTube Music, SoundCloud, and local audio files, built with Tauri 2 and Rust.",
+  "description": "A fast, native desktop music player for YouTube Music, SoundCloud, and local audio files, written in Rust with GPUI.",
   "requestFramePermissions": [],
   "majorCapabilities": []
 }
